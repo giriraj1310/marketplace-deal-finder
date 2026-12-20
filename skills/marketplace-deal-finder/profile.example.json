@@ -1,0 +1,11 @@
+{
+  "home": "Halifax, NS",
+  "radius_km": 50,
+  "other_cities": [],
+  "currency": "CAD",
+  "cap": 1200,
+  "targets": [
+    {"category": "Camera", "model": "Example X body"},
+    {"category": "Furniture", "model": "Example oak desk 120 cm"}
+  ]
+}

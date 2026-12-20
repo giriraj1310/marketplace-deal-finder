@@ -1,0 +1,7 @@
+[{
+  "source": "Example", "listing_id": "123", "url": "https://example.org/items/123",
+  "label": "Fictional camera", "city": "Halifax, NS", "currency": "CAD",
+  "category": "Camera", "model": "Example X body",
+  "price": 550, "retail": 1000, "travel": 50,
+  "exact": true, "eligible": true, "verified": true, "signals": []
+}]

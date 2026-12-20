@@ -1,6 +1,6 @@
 ---
 name: tv-deal-finder
-description: Search local TV listings, verify exact models against current retail offers, and rank deals after travel and condition checks. Use for TV shopping, Marketplace sweeps and recurring deal reports.
+description: Search local TV listings, verify exact models against current retail offers, and rank deals after travel and condition checks. Use for the original TV-only finder.py workflow or when explicitly requested.
 ---
 
 # TV deal finder

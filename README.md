@@ -1,62 +1,66 @@
-# TV Deal Finder
+# Marketplace Deal Finder
 
-Choose your TVs, cities and budget once. A browser-capable agent searches listings and checks model numbers. The Python tools generate the search plan and rank screened offers offline. They do not scrape websites, sign in or schedule searches.
+Compare local offers with current retail prices for TVs, laptops, cameras, furniture or your own category. Track price changes privately. A browser-capable agent does the research. Python handles preferences, scoring and history.
 
-## Set up your watchlist
+## Install in Codex
 
-Use Python 3.9+ with no extra packages. Run these commands from the repository root.
+Use a Codex environment with Python 3.9+ and file access. Paste this request into Codex.
+
+> Use $skill-installer to install https://github.com/giriraj1310/tv-deal-finder/tree/main/skills/marketplace-deal-finder
+
+Or [download the repository ZIP](https://github.com/giriraj1310/tv-deal-finder/archive/refs/heads/main.zip), extract it and copy the **entire** skills/marketplace-deal-finder folder into ~/.agents/skills/ on macOS/Linux or %USERPROFILE%/.agents/skills/ on Windows. The final path should end in marketplace-deal-finder/SKILL.md. Keep scripts and JSON examples beside it. No pip dependencies.
+
+Open a new Codex conversation in a writable project. If the skill is missing, restart Codex. Try this prompt.
+
+> Use $marketplace-deal-finder to set up my watchlist. Ask where I live, how far I would travel, what I want and my budget. Show me the plan, then search each model and city. Flag anything you cannot verify.
+
+To update, replace only the installed skill folder with the latest copy. Keep your profile and database in your working project. To uninstall, remove that skill folder. Delete your private files separately if desired.
+
+## Try the offline demo
+
+From the extracted repository root on macOS or Linux, run the following. On Windows use python and the corresponding script path.
 
 ```sh
-python3 skills/tv-deal-finder/scripts/finder.py init
+skill=skills/marketplace-deal-finder
+python3 "$skill/scripts/deals.py" plan --profile "$skill/profile.example.json"
+python3 "$skill/scripts/deals.py" rank --profile "$skill/profile.example.json" --db demo.sqlite3 < "$skill/offers.example.json"
 ```
 
-Edit the new **profile.json** in a text editor. The [sample](skills/tv-deal-finder/profile.example.json) uses Canadian cities. Replace them with your own. Running init again will leave your edits intact.
+A fictional camera costs 550 plus 50 travel against 1,000 retail. Expect 40% savings and 9/10. Repeat the rank command. The offer still qualifies but the repeat alert is suppressed.
 
-| Field | What to enter |
+## Personal watchlist
+
+Use a separate working folder for private files. With a manual user installation, run
+
+```sh
+tool="$HOME/.agents/skills/marketplace-deal-finder/scripts/deals.py"
+python3 "$tool" setup
+python3 "$tool" plan
+python3 "$tool" rank < offers.json
+python3 "$tool" history
+```
+
+Setup prompts for city, radius, extra cities, currency, cap and any number of products. Edit profile.json to change preferences. For separate watchlists append --profile bedroom.local.json to each command. Existing TV profiles work unchanged.
+
+Rank needs screened observations like [this example](skills/marketplace-deal-finder/offers.example.json). Use the [inspection and signal guide](skills/marketplace-deal-finder/SKILL.md). The scripts do not fetch listings themselves, authenticate users, evaluate seller identity or send notifications. Some hosts lack signed-in browser access or persistent storage. Schedule recurring searches separately.
+
+## How alerts work
+
+Savings equal retail minus asking price and transport. Discounts of 15%, 25%, 30%, 40% and 50% earn 6 to 10 points respectively. Smaller discounts earn 5. Local offers need 8 and secondary cities need 9. The cap applies to asking price. Incomplete verification or a risk signal suppresses alerts.
+
+History stores source, listing ID, currency, category, model, time, price and qualification changes in a local SQLite file. A new qualifying listing, a return to qualification or a qualifying drop from the previous observed price triggers an alert. Cross-site reposts with different IDs require human review. History records observations, not proof of notification delivery.
+
+Keep profiles, session data and observations out of public repositories. This project's .gitignore only applies inside this checkout.
+
+## Development milestones
+
+| Version | Capability |
 | --- | --- |
-| home | Your primary city and region. A street address is unnecessary. |
-| radius_km | Whole kilometres around each search centre |
-| other_cities | Optional list of secondary cities. Use [] for local only. |
-| currency | Three-letter code such as CAD, USD or GBP. No automatic conversion. |
-| cap | Maximum asking price in whole currency units |
-| targets | One or more objects with model and inches. Include the brand and series. Repeat a model for another size. |
+| 0.3 | Interactive watchlist setup |
+| 0.4 | Price history and repeat suppression |
+| 0.5 | Rule-based seller and payment warning checks |
+| 1.0 | Standalone multi-category skill with legacy TV profile support |
 
-```sh
-python3 skills/tv-deal-finder/scripts/finder.py plan
-```
+These milestones ship together. The [original TV skill](docs/tv.md) remains available for its earlier scoring workflow. Install one skill to avoid overlapping triggers.
 
-Expect one search per unique city and TV pair. For another watchlist, append `--profile bedroom.local.json` to each command. Keep private data out of tracked examples.
-
-## Search with an agent
-
-Copy [the entire skill folder](skills/tv-deal-finder) into ~/.agents/skills/ for Codex or your host's skill directory. Open the project in a new chat with browser and script access. Try this prompt.
-
-> Use $tv-deal-finder with my profile.json. Search every planned city and TV. Verify the model, size, price and pickup distance. Ask me for missing trip costs. Show links, coverage gaps and maximum offers.
-
-Sign in personally when prompted. For recurring use, configure a separate host schedule with browser access and prior results. Request only new or improved matches.
-
-## Test scoring offline
-
-With the unchanged sample profile, try this fictional offer from the repository root. For a custom profile copy model, inches, city and currency from your plan. City is the search centre. Enter price, comparable new retail and incremental transport costs in the same currency.
-
-```sh
-python3 skills/tv-deal-finder/scripts/finder.py rank --profile skills/tv-deal-finder/profile.example.json <<'JSON'
-[{"label":"Sample OLED","model":"LG C6H","inches":77,"city":"Edmonton, AB","currency":"CAD","price":1650,"retail":3000,"travel":150,"exact":true,"eligible":true,"verified":true}]
-JSON
-```
-
-This saves $1,200 after travel, exactly 40%, earning 9/10. The profile supplies the cap and local or secondary classification. Set exact only for a confirmed model and size, eligible only for acceptable condition, and verified only after the [inspection checks](skills/tv-deal-finder/SKILL.md).
-
-Discounts of 15%, 25%, 30%, 40% and 50% earn 6 through 10 points respectively. Smaller discounts earn 5. Incomplete verification costs one point. Alerts require 8 locally or 9 elsewhere. The original scripts/score.py inside the skill still accepts rows with explicit cap and away fields.
-
-## Contributing
-
-Create a feature branch, add a regression test and run the suite before opening a pull request.
-
-```sh
-git switch -c feature/my-change
-python3 -m unittest discover -s tests -v
-git status --short
-```
-
-CI runs the suite on pushes and pull requests. Review staged changes before committing. Keep real listings, sessions, secrets and personal settings private. Git ignores profile.json, *.local.json, offers.json and results/ by default. Ignoring a file does not remove it from existing history.
+For contributions use a feature branch and run `python3 -m unittest discover -s tests -v`. Test changes in an isolated skill folder. Keep both standalone score.py copies aligned and use fictional fixtures only.
