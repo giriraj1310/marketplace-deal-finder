@@ -1,0 +1,11 @@
+{
+  "home": "Calgary, AB",
+  "radius_km": 75,
+  "other_cities": ["Edmonton, AB"],
+  "currency": "CAD",
+  "cap": 2000,
+  "targets": [
+    {"model": "LG C6H", "inches": 77},
+    {"model": "Hisense U68SF", "inches": 85}
+  ]
+}

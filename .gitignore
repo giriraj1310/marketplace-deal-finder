@@ -1,0 +1,25 @@
+# Private preferences, listing data and session state
+profile.json
+*.local.json
+offers.json
+results/
+.env
+.env.*
+!.env.example
+cookies*.json
+storageState*.json
+.auth/
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
