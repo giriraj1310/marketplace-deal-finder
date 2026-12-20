@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Marketplace Deal Finder">
+<defs><linearGradient id="bg"><stop stop-color="#0d192e"/><stop offset="1" stop-color="#124647"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#96f6de" opacity=".25"/></pattern></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/><path fill="url(#grid)" d="M760 0H1200V320H760Z"/>
+<g font-family="Arial, sans-serif"><text x="60" y="78" fill="#76efd0" font-size="18" font-weight="bold" letter-spacing="4">CODEX SKILL   /   1.0</text><text x="56" y="166" fill="#fff" font-size="62" letter-spacing="-2" font-weight="bold">Marketplace <tspan fill="#76efd0">Deal Finder</tspan></text><text x="60" y="231" fill="#d3e2ed" font-size="25">Compare local offers. Track prices. Spot warning signs.</text></g>
+<g transform="translate(966 146) rotate(-14)"><path d="M-140 -63H15L76 0 15 63H-140Z" fill="#93f5d7"/><circle cx="39" r="10" fill="#123044"/><path d="M-110 -23l28 33 22 -13 33 29m-25 1h26v-26" fill="none" stroke="#123044" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g stroke="#ffd48c" stroke-width="15" stroke-linecap="round" fill="none"><circle cx="1007" cy="137" r="88"/><path d="M1070 200l61 61"/></g></svg>

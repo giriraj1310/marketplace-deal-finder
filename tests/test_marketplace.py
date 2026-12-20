@@ -47,6 +47,13 @@ class Deals(unittest.TestCase):
         self.assertTrue(self.check()["alert"])
         self.assertFalse(self.check(exact=False)["alert"])
 
+    def test_conflicting_specs_need_no_benchmark(self):
+        row = dict(self.row, exact=False, signals=["seller_unverified"])
+        del row["retail"]
+        result = process(self.db, self.jobs, [row])[0]
+        self.assertEqual(result["status"], "excluded")
+        self.assertFalse(result["alert"])
+
     def test_boundaries(self):
         self.assertFalse(self.check(city="Leeds", away=False)["alert"])
         self.assertFalse(self.check(price=655, cap=1000)["alert"])

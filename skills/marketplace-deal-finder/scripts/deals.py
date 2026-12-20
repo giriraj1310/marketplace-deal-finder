@@ -95,14 +95,20 @@ def screen(jobs, row):
     facts = dict(row, **job)
     facts["verified"] = row["verified"] and not signals
     facts["label"] = text(row["label"])
-    result = score(facts)
+    if facts["exact"] is False or facts["eligible"] is False:
+        # A mismatched configuration has no meaningful comparable price.
+        result = dict(label=facts["label"], alert=False, status="excluded", score=0)
+        if not Decimal(str(row["price"])).is_finite() or Decimal(str(row["price"])) <= 0:
+            raise ValueError("Invalid price")
+    else:
+        result = score(facts)
     reasons = sorted(set(signals))
     if set(signals) & BLOCK:
         result.update(alert=False, status="blocked", score=0)
         result.pop("max_offer", None)
-    elif signals:
+    elif signals and result.get("status") != "excluded":
         result.update(alert=False, status="review")
-    elif not row["verified"]:
+    elif not row["verified"] and result.get("status") != "excluded":
         result.update(alert=False, status="incomplete")
     result.update(job, signals=reasons, url=row["url"], price=str(row["price"]))
     # Stable public listing ID, independent of tracking parameters or repost URL.

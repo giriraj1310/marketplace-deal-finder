@@ -1,4 +1,6 @@
-# Marketplace Deal Finder
+![Marketplace Deal Finder](assets/banner.svg)
+
+[Download v1.0.0](https://github.com/giriraj1310/marketplace-deal-finder/archive/refs/tags/v1.0.0.zip) · [MIT license](LICENSE) · [Release notes](https://github.com/giriraj1310/marketplace-deal-finder/releases/tag/v1.0.0)
 
 Compare local offers with current retail prices for TVs, laptops, cameras, furniture or your own category. Track price changes privately. A browser-capable agent does the research. Python handles preferences, scoring and history.
 
@@ -6,15 +8,21 @@ Compare local offers with current retail prices for TVs, laptops, cameras, furni
 
 Use a Codex environment with Python 3.9+ and file access. Paste this request into Codex.
 
-> Use $skill-installer to install https://github.com/giriraj1310/tv-deal-finder/tree/main/skills/marketplace-deal-finder
+> Use $skill-installer to install https://github.com/giriraj1310/marketplace-deal-finder/tree/main/skills/marketplace-deal-finder
 
-Or [download the repository ZIP](https://github.com/giriraj1310/tv-deal-finder/archive/refs/heads/main.zip), extract it and copy the **entire** skills/marketplace-deal-finder folder into ~/.agents/skills/ on macOS/Linux or %USERPROFILE%/.agents/skills/ on Windows. The final path should end in marketplace-deal-finder/SKILL.md. Keep scripts and JSON examples beside it. No pip dependencies.
+Or [download the repository ZIP](https://github.com/giriraj1310/marketplace-deal-finder/archive/refs/heads/main.zip), extract it and copy the **entire** skills/marketplace-deal-finder folder into ~/.agents/skills/ on macOS/Linux or %USERPROFILE%/.agents/skills/ on Windows. The final path should end in marketplace-deal-finder/SKILL.md. Keep scripts and JSON examples beside it. No pip dependencies.
 
 Open a new Codex conversation in a writable project. If the skill is missing, restart Codex. Try this prompt.
 
 > Use $marketplace-deal-finder to set up my watchlist. Ask where I live, how far I would travel, what I want and my budget. Show me the plan, then search each model and city. Flag anything you cannot verify.
 
 To update, replace only the installed skill folder with the latest copy. Keep your profile and database in your working project. To uninstall, remove that skill folder. Delete your private files separately if desired.
+
+## See the workflow
+
+![Example camera offer, repeat suppression and price drop](assets/demo.gif)
+
+The animation summarizes actual scorer output using the fictional camera fixture. The final frame lowers the asking price from CAD 550 to CAD 450.
 
 ## Try the offline demo
 
